@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realify — A private land syndicate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F1ECD8;
+    --card:#FBF8EC;
+    --forest:#22402E;
+    --forest-light:#3C5C46;
+    --coral:#D97049;
+    --coral-dark:#B5572F;
+    --gold:#C99A3E;
+    --muted:#6B6B54;
+    --line:rgba(34,64,46,0.16);
+    --display:'Fraunces', serif;
+    --sans:'Space Grotesk', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--forest); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+  :focus-visible{outline:2px solid var(--coral); outline-offset:3px;}
+
+  header.nav{ position:sticky; top:0; z-index:50; background:rgba(241,236,216,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:20px 0;}
+  .brand{ font-family:var(--display); font-weight:600; font-size:22px; color:var(--forest); text-decoration:none; cursor:pointer;}
+  nav.links{ display:flex; gap:34px; align-items:center;}
+  nav.links a{ font-size:13px; letter-spacing:0.02em; color:var(--muted); text-decoration:none;}
+  nav.links a:hover{ color:var(--forest); }
+  .nav-cta{ font-family:var(--sans); font-size:13px; font-weight:600; background:var(--forest); color:var(--bg); padding:10px 20px; border-radius:20px; text-decoration:none;}
+  .nav-cta:hover{ background:var(--forest-light); }
+  .menu-toggle{ display:none; background:none; border:0; color:var(--forest); font-size:24px; cursor:pointer; line-height:1; padding:4px;}
+  @media (max-width:860px){ nav.links{display:none;} .nav-cta{display:none;} .menu-toggle{display:block;} }
+
+  .mobile-menu{
+    display:none; flex-direction:column; gap:2px; padding:8px 32px 20px;
+    border-top:1px solid var(--line); background:var(--bg);
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{
+    padding:14px 4px; font-size:15px; color:var(--forest); text-decoration:none;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{ border-bottom:none; }
+  .mobile-menu .mobile-cta{
+    margin-top:10px; background:var(--coral); color:#fff; text-align:center;
+    border-radius:24px; padding:14px; font-weight:600; border-bottom:none;
+  }
+  @media (max-width:640px){ .mobile-menu{ padding:8px 20px 20px; } }
+
+  .hero{ position:relative; padding:64px 0 56px; border-bottom:1px solid var(--line); overflow:hidden;}
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{ font-family:var(--mono); font-size:11px; letter-spacing:0.14em; color:var(--coral-dark); text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px; font-weight:500;}
+  .eyebrow::before{ content:'🌿'; font-size:13px;}
+  h1.headline{ font-family:var(--display); font-weight:500; font-size:clamp(34px,4.6vw,56px); line-height:1.1; color:var(--forest); letter-spacing:-0.01em; max-width:26ch;}
+  h1.headline em{ font-style:italic; color:var(--coral-dark); font-weight:600;}
+  .sub{ margin-top:26px; font-size:17px; line-height:1.65; color:var(--muted); max-width:46ch;}
+  .hero-ctas{ margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn-primary{ background:var(--coral); color:#fff; font-weight:600; font-size:14px; padding:15px 26px; border-radius:24px; text-decoration:none; display:inline-block; transition:background .2s, transform .2s;}
+  .btn-primary:hover{ background:var(--coral-dark); transform:translateY(-1px);}
+  .btn-ghost{ color:var(--forest); font-size:14px; text-decoration:none; border-bottom:1px solid var(--forest-light); padding-bottom:2px;}
+
+  .survey{ position:relative; aspect-ratio:1/1; max-width:440px; margin:0 auto;}
+  .survey svg{ width:100%; height:100%;}
+
+  section{ padding:60px 0; border-bottom:1px solid var(--line);}
+  .section-head{ max-width:640px; margin-bottom:36px;}
+  .section-head h2{ font-family:var(--display); font-weight:500; font-size:clamp(26px,3vw,36px); color:var(--forest); margin-top:14px; line-height:1.2;}
+  .section-head p{ margin-top:16px; color:var(--muted); font-size:16px; line-height:1.6;}
+
+  .thesis-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:820px){ .thesis-grid{grid-template-columns:1fr;} }
+  .doc-card{ background:var(--card); color:var(--forest); padding:24px 22px; border-radius:14px; position:relative;}
+  .doc-card::before{ content:''; position:absolute; top:0; left:24px; right:24px; height:3px; background:var(--coral); border-radius:0 0 3px 3px;}
+  .doc-card h3{ font-family:var(--display); font-size:19px; font-weight:600; margin-bottom:12px;}
+  .doc-card p{ font-size:14.5px; color:var(--muted); line-height:1.6;}
+  .doc-card .tag{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--coral-dark); display:block; margin-bottom:12px;}
+
+  .entry{ display:grid; grid-template-columns:90px 1fr; gap:24px; padding:20px 0; border-top:1px solid var(--line);}
+  .entry:last-child{ border-bottom:1px solid var(--line);}
+  .entry-num{ font-family:var(--mono); color:var(--coral-dark); font-size:14px; padding-top:4px;}
+  .entry-body h3{ font-family:var(--display); font-size:21px; font-weight:500; color:var(--forest); margin-bottom:8px;}
+  .entry-body p{ color:var(--muted); font-size:15px; line-height:1.65; max-width:64ch;}
+  @media (max-width:600px){ .entry{grid-template-columns:1fr; gap:8px;} }
+
+  .people-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:760px){ .people-grid{grid-template-columns:1fr;} }
+  .person{ background:var(--card); border-radius:14px; padding:26px;}
+  .person .role{ font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--coral-dark);}
+  .person h3{ font-family:var(--display); font-size:24px; color:var(--forest); margin:10px 0 14px; font-weight:500;}
+  .person p{ color:var(--muted); font-size:14.5px; line-height:1.65;}
+  .person .credential{ margin-top:18px; padding-top:18px; border-top:1px solid var(--line); font-size:13.5px; color:var(--forest); display:flex; gap:10px;}
+  .credential .mark{ color:var(--coral-dark);}
+
+  .status-box{ background:var(--forest); color:var(--bg); border-radius:14px; padding:32px; position:relative;}
+  .status-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:20px;}
+  @media (max-width:820px){ .status-list{grid-template-columns:1fr;} }
+  .status-item .label{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);}
+  .status-item .value{ font-family:var(--display); font-size:19px; margin-top:8px; font-weight:500;}
+  .status-item .note{ font-size:13.5px; color:#C3CFC5; margin-top:6px; line-height:1.5;}
+
+  .terms-table{ width:100%; border-collapse:collapse;}
+  .terms-table tr{ border-top:1px solid var(--line);}
+  .terms-table tr:last-child{ border-bottom:1px solid var(--line);}
+  .terms-table td{ padding:20px 0; font-size:15px;}
+  .terms-table td:first-child{ color:var(--muted); font-family:var(--mono); font-size:13px; width:40%;}
+  .terms-table td:last-child{ color:var(--forest); font-weight:600;}
+  @media (max-width:480px){
+    .terms-table tr{ display:flex; flex-direction:column; padding:16px 0 4px;}
+    .terms-table td{ padding:4px 0 !important; width:auto !important;}
+    .terms-table td:first-child{ font-size:12px;}
+  }
+  .terms-note{ margin-top:22px; font-size:13.5px; color:var(--muted); font-style:italic;}
+
+  .faq-item{ border-top:1px solid var(--line);}
+  .faq-item:last-child{ border-bottom:1px solid var(--line);}
+  .faq-item summary{ cursor:pointer; padding:24px 0; font-family:var(--display); font-size:18px; color:var(--forest); font-weight:500; display:flex; justify-content:space-between; align-items:center; list-style:none;}
+  .faq-item summary::-webkit-details-marker{ display:none;}
+  .faq-item summary::after{ content:'+'; color:var(--coral-dark); font-size:20px; flex-shrink:0; margin-left:20px;}
+  .faq-item[open] summary::after{ content:'–';}
+  .faq-item p{ padding-bottom:26px; color:var(--muted); font-size:15px; line-height:1.65; max-width:70ch;}
+
+  .contact-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:44px;}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-copy h2{ font-family:var(--display); font-size:clamp(26px,3vw,34px); color:var(--forest); font-weight:500; line-height:1.2;}
+  .contact-copy p{ margin-top:18px; color:var(--muted); font-size:15.5px; line-height:1.65; max-width:42ch;}
+  form{ background:var(--card); border-radius:14px; padding:28px;}
+  .field{ margin-bottom:20px;}
+  .field label{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+  .field input, .field textarea{ width:100%; border:1px solid var(--line); background:#fff; padding:12px 14px; font-family:var(--sans); font-size:14.5px; color:var(--forest); border-radius:10px;}
+  .field textarea{ resize:vertical; min-height:90px;}
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--coral);}
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:480px){ .form-row{grid-template-columns:1fr;} }
+  .submit-btn{ background:var(--coral); color:#fff; border:0; padding:14px 26px; font-family:var(--sans); font-weight:600; font-size:14px; border-radius:24px; cursor:pointer;}
+  .submit-btn:hover{ background:var(--coral-dark);}
+  .submit-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}
+  a.submit-btn{ display:inline-block; text-decoration:none; }
+  .submit-hint{ margin-top:14px; font-size:13px; color:var(--muted); min-height:18px;}
+
+  footer{ padding:36px 0 32px;}
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;}
+  .footer-brand{ font-family:var(--display); font-size:20px; color:var(--forest);}
+  .footer-links{ display:flex; gap:30px;}
+  .footer-links a{ font-size:13px; color:var(--muted); text-decoration:none;}
+  .disclaimer{ margin-top:26px; padding-top:20px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.7; max-width:900px;}
+  .disclaimer strong{ color:var(--forest);}
+
+  .to-top{
+    position:fixed; right:28px; bottom:28px; z-index:60;
+    width:48px; height:48px; border-radius:50%;
+    background:var(--forest); color:var(--bg); border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 8px 20px -6px rgba(34,64,46,0.5);
+    opacity:0; transform:translateY(12px); pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease, background .2s ease;
+  }
+  .to-top.visible{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .to-top:hover{ background:var(--forest-light); }
+  .to-top svg{ width:18px; height:18px; }
+  @media (prefers-reduced-motion:reduce){ .to-top{ transition:opacity .01s, transform .01s; } }
+  @media (max-width:640px){ .to-top{ right:18px; bottom:18px; width:44px; height:44px;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" onclick="window.location.href = window.location.pathname; return false;">Realify</a>
+    <nav class="links"><a href="#approach">Approach</a><a href="#people">People</a><a href="#status">Status</a><a href="#terms">Terms</a><a href="#faq">FAQ</a></nav>
+    <a class="nav-cta" href="#contact">Request an introduction</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#approach">Approach</a>
+    <a href="#people">People</a>
+    <a href="#status">Status</a>
+    <a href="#terms">Terms</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="mobile-cta">Request an introduction</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Private syndicate · By introduction only</div>
+      <h1 class="headline">We buy land like it's<br><em>our own money.</em><br>Because some of it is.</h1>
+      <p class="sub">Realify is a small, sponsor-led syndicate acquiring and developing land in and around Coimbatore — one parcel at a time, alongside a known circle of partners, with our own capital in every deal.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">Request an introduction</a>
+        <a class="btn-ghost" href="#approach">How it works ↓</a>
+      </div>
+    </div>
+    <div class="survey">
+      <svg viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="438" height="438" rx="24" fill="#FBF8EC" stroke="#22402E" stroke-width="1.5" opacity="0.5"/>
+        <polygon points="90,120 330,90 360,290 120,340" fill="rgba(217,112,73,0.14)" stroke="#D97049" stroke-width="2"/>
+        <circle cx="90" cy="120" r="5" fill="#22402E"/>
+        <circle cx="330" cy="90" r="5" fill="#22402E"/>
+        <circle cx="360" cy="290" r="5" fill="#22402E"/>
+        <circle cx="120" cy="340" r="5" fill="#22402E"/>
+        <text x="96" y="108" fill="#6B6B54" font-family="IBM Plex Mono" font-size="10">N 11.0168°</text>
+        <text x="336" y="82" fill="#6B6B54" font-family="IBM Plex Mono" font-size="10">E 76.9558°</text>
+        <path d="M60 60 Q 66 40 72 60 Q 78 44 84 60" stroke="#3C5C46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="72" y1="60" x2="72" y2="75" stroke="#3C5C46" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M356 340 Q 362 320 368 340 Q 374 324 380 340" stroke="#3C5C46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="368" y1="340" x2="368" y2="355" stroke="#3C5C46" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="rotate(-5 220 62)">
+          <rect x="126" y="47" width="188" height="30" rx="15" fill="#22402E"/>
+          <text x="220" y="67" text-anchor="middle" font-family="Space Grotesk" font-size="12" font-weight="700" letter-spacing="1" fill="#F1ECD8">PRIVATE SYNDICATE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 01</div><h2>Not a fund. Not a platform.<br>A syndicate.</h2><p>There are two familiar shapes for pooled real estate money in India today — a registered fund, and a public fractional-ownership platform. Realify is neither. Here's the actual distinction, and why it matters to you.</p></div>
+    <div class="thesis-grid">
+      <div class="doc-card"><span class="tag">vs. blind-pool funds</span><h3>You see the<br>parcel first</h3><p>No blind commitments. Every investor evaluates a specific, identified parcel — with title diligence already complete — before any capital moves.</p></div>
+      <div class="doc-card"><span class="tag">vs. public platforms</span><h3>A known circle,<br>not an open door</h3><p>Realify doesn't take public sign-ups. Participation is by introduction, to a small, deliberately limited group of partners we work with directly.</p></div>
+      <div class="doc-card"><span class="tag">vs. a silent sponsor</span><h3>Our capital sits<br>beside yours</h3><p>We co-invest meaningfully in every parcel we bring to the table. If it underperforms, we feel it too — not just in reputation, in capital.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 02</div><h2>How a parcel actually moves through the syndicate</h2><p>The same sequence, every time — so partners always know exactly where a deal stands.</p></div>
+    <div>
+      <div class="entry"><div class="entry-num">01</div><div class="entry-body"><h3>Sourcing</h3><p>Parcels come through a small, known network in and around Coimbatore — not open listings. Off-market access, built over years of local relationships.</p></div></div>
+      <div class="entry"><div class="entry-num">02</div><div class="entry-body"><h3>Diligence</h3><p>Thirty-year title chain, encumbrance certificate, revenue records, and DTCP layout feasibility — checked before a parcel is ever presented to partners, not after.</p></div></div>
+      <div class="entry"><div class="entry-num">03</div><div class="entry-body"><h3>Structure</h3><p>Each deal is set up as its own LLP, with partners contributing capital directly against that specific parcel. Nothing is co-mingled across deals.</p></div></div>
+      <div class="entry"><div class="entry-num">04</div><div class="entry-body"><h3>Capital call</h3><p>Funds are drawn in stages, as the deal actually needs them — not pooled upfront and held idle.</p></div></div>
+      <div class="entry"><div class="entry-num">05</div><div class="entry-body"><h3>Hold &amp; report</h3><p>Quarterly updates on spend, milestones, and timeline. If anything slips more than 90 days, partners hear from us directly — with the reason, not just the delay.</p></div></div>
+      <div class="entry"><div class="entry-num">06</div><div class="entry-body"><h3>Exit</h3><p>Sale or continued hold, decided on the deal's merits — never rushed to hit a date. Partners needing earlier liquidity can transfer their stake through a pre-agreed process.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 03</div><h2>Who's actually behind this</h2><p>A small, dedicated team backed by an established company — not a platform behind a support inbox.</p></div>
+    <div class="people-grid">
+      <div class="person"><div class="role">Sponsorship &amp; Structuring</div><h3>Led in-house</h3><p>Deal sourcing, diligence, investor reporting, and capital structuring — handled directly by our team, backed by Thriv9 Ventures.</p><div class="credential"><span class="mark">→</span> Personally reachable to every partner — no call centre, no account rotation.</div></div>
+      <div class="person"><div class="role">Execution &amp; Delivery</div><h3>Led on the ground</h3><p>Land acquisition, layout approval, and contractor coordination — led by our execution team, which has taken land deals full-cycle before.</p><div class="credential"><span class="mark">→</span> A completed plotting project — location and outcome, shared with partners on request.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 04</div><h2>Where things actually stand</h2></div>
+    <div class="status-box">
+      <p style="font-size:15px; color:#C3CFC5; max-width:620px;">This is a disciplined, repeatable process — not improvised on the fly.<br>The same practice our team has run before, now applied here.</p>
+      <div class="status-list">
+        <div class="status-item"><div class="label">Founding cohort</div><div class="value">Forming</div><div class="note">A small group of early partners is<br>coming together ahead of parcel one.</div></div>
+        <div class="status-item"><div class="label">Pipeline</div><div class="value">3–4 parcels in review</div><div class="note">Sourced through our network,<br>screened in parallel at different stages.</div></div>
+        <div class="status-item"><div class="label">Cleared for partners</div><div class="value">None yet</div><div class="note">By design — we only bring a parcel<br>once it's fully title-diligenced.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 05</div><h2>Terms, in brief</h2><p>Enough to know if this fits before we talk. Full terms are shared in the definitive documents once you're introduced.</p></div>
+    <table class="terms-table">
+      <tr><td>How much to join</td><td>Starts at ₹25 lakh per partner, no cap</td></tr>
+      <tr><td>Our own money in it</td><td>We put in 5–10% of every deal too</td></tr>
+      <tr><td>How you commit</td><td>You pick which parcels you join — nothing automatic</td></tr>
+      <tr><td>What happens after that</td><td>Profit is split, weighted as per share</td></tr>
+      <tr><td>What it costs to run</td><td>A small 1-2% fee on money we put to work — separate from the profit split above</td></tr>
+            <tr><td>How long we hold</td><td>Usually 18–24 months; we sell earlier only if it's a good time to</td></tr>
+      <tr><td>How often you hear from us</td><td>Every 3 months, without fail</td></tr>
+    </table>
+    <p class="terms-note">This page is informational and does not constitute an offer. See the disclaimer below.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head"><div class="eyebrow">Entry No. 06</div><h2>Questions partners actually ask</h2></div>
+    <details class="faq-item" open><summary>Is Realify a fund or a registered investment scheme?</summary><p>No. Realify is a private, sponsor-led syndicate — not a SEBI-registered fund, AIF, or SM REIT. Each deal is structured as its own LLP, with partners contributing capital directly against a specific parcel they've reviewed. Participation is by invitation, not public offer.</p></details>
+    <details class="faq-item"><summary>How does someone actually join?</summary><p>Through an introduction — either directly, or referred by someone already in the founding cohort. From there, it's a conversation, a look at the specific parcel under review, and definitive LLP documentation before any capital moves.</p></details>
+    <details class="faq-item"><summary>What happens if a project takes longer than planned?</summary><p>We plan around an 18–24 month base case precisely because approvals and title matters routinely take longer than a plotting timeline suggests. If a milestone slips more than 90 days, partners get a direct update with the reason — not silence.</p></details>
+    <details class="faq-item"><summary>Can I exit before the project is sold?</summary><p>There's a defined process for transferring your stake to another partner or an incoming partner at an agreed valuation. It's not instant liquidity — this is land, not a listed security — but it's a real, working mechanism, not an improvised negotiation.</p></details>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap contact-grid">
+    <div class="contact-copy"><div class="eyebrow">Entry No. 07</div><h2>Request an introduction</h2><p>Tell us a little about yourself and how you heard about Realify. We'll follow up directly — usually within a few days — to see if this is a fit before anything formal happens.</p></div>
+    <form id="introForm" onsubmit="return false;">
+      <div class="form-row"><div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name"></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="+91"></div></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@email.com"></div>
+      <div class="field"><label for="ref">Referred by</label><input id="ref" type="text" placeholder="Who introduced you to Realify?"></div>
+      <div class="field"><label for="msg">Anything you'd like us to know</label><textarea id="msg" placeholder="Optional"></textarea></div>
+      <div class="submit-row">
+        <a href="#" class="submit-btn" id="sendWhatsAppBtn" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+      </div>
+      <p class="submit-hint" id="submitHint"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top"><div class="footer-brand">Realify</div><div class="footer-links"><a href="#approach">Approach</a><a href="#people">People</a><a href="#terms">Terms</a><a href="#faq">FAQ</a></div></div>
+    <div class="disclaimer"><strong>A note on what this is.</strong> Realify is a private, sponsor-led real estate syndicate. It is not a SEBI-registered fund, Alternative Investment Fund, or Small and Medium REIT, and this page is not a public offer or solicitation of investment. Information here is for general discussion purposes only. Participation is by invitation, limited to partners we introduce directly, and is subject to definitive LLP documentation, independent legal review, and applicable law. Past performance of any individual or project referenced here is not indicative of future results. © Realify. All rights reserved.</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTopBtn" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+  (function(){
+    var btn = document.getElementById('toTopBtn');
+    function toggleBtn(){
+      if (window.scrollY > 480) { btn.classList.add('visible'); }
+      else { btn.classList.remove('visible'); }
+    }
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+
+  (function(){
+    var toggle = document.getElementById('menuToggle');
+    var menu = document.getElementById('mobileMenu');
+    function closeMenu(){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }
+    function openMenu(){
+      menu.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.textContent = '✕';
+    }
+    toggle.addEventListener('click', function(){
+      if (menu.classList.contains('open')) { closeMenu(); } else { openMenu(); }
+    });
+    menu.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', closeMenu);
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 860) { closeMenu(); }
+    });
+  })();
+  (function(){
+    // ── PLACEHOLDER DESTINATION — replace before this goes live ──
+    var DESTINATION_WHATSAPP = "919884268933"; // country code + number, digits only, no + or spaces
+
+    var hint = document.getElementById('submitHint');
+    var waLink = document.getElementById('sendWhatsAppBtn');
+
+    function getValues(){
+      return {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        ref: document.getElementById('ref').value.trim(),
+        msg: document.getElementById('msg').value.trim()
+      };
+    }
+
+    function validate(v){
+      if (!v.name || !v.phone) {
+        hint.textContent = "Please fill in at least your name and phone number.";
+        hint.style.color = "#B5572F";
+        return false;
+      }
+      hint.textContent = "";
+      return true;
+    }
+
+    function buildMessage(v){
+      var lines = [
+        "New introduction request — Realify",
+        "",
+        "Name: " + v.name,
+        "Phone: " + v.phone,
+        "Email: " + (v.email || "—"),
+        "Referred by: " + (v.ref || "—"),
+        "Message: " + (v.msg || "—")
+      ];
+      return lines.join("\n");
+    }
+
+    // Set the href just before the browser follows the link, so it's always
+    // a genuine anchor navigation (not window.open) — this is what mobile
+    // browsers, including in-app browsers, reliably allow.
+    waLink.addEventListener('click', function(e){
+      var v = getValues();
+      if (!validate(v)) { e.preventDefault(); return; }
+      var text = encodeURIComponent(buildMessage(v));
+      waLink.href = "https://wa.me/" + DESTINATION_WHATSAPP + "?text=" + text;
+      hint.textContent = "Opening WhatsApp with the details filled in — just hit send there.";
+      hint.style.color = "";
+    });
+  })();
+</script>
+
+</body>
+</html>
